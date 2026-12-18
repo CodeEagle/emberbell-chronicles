@@ -24,6 +24,8 @@ var _quest_lbl := Label.new()
 var _dialogue_wrap := Control.new()
 var _speaker_panel: PanelContainer
 var _speaker_lbl := Label.new()
+var _portrait_frame: PanelContainer
+var _portrait_rect := TextureRect.new()
 var _dialogue_panel: PanelContainer
 var _dialogue_body := Label.new()
 var _dialogue_hint := Label.new()
@@ -115,10 +117,23 @@ func _build_ui() -> void:
 	_dialogue_wrap.offset_bottom = -36
 	_root.add_child(_dialogue_wrap)
 
-	_dialogue_panel = _make_gold_panel(0.92, 22)
+	_dialogue_panel = _make_gold_panel(0.92, 18)
 	_dialogue_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_dialogue_panel.offset_top = 34
+	var dh := HBoxContainer.new()
+	dh.add_theme_constant_override("separation", 20)
+
+	_portrait_frame = _make_gold_panel(0.96, 4)
+	_portrait_frame.custom_minimum_size = Vector2(128, 128)
+	_portrait_rect.custom_minimum_size = Vector2(120, 120)
+	_portrait_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_portrait_frame.add_child(_portrait_rect)
+	_portrait_frame.visible = false
+	dh.add_child(_portrait_frame)
+
 	var dv := VBoxContainer.new()
+	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dv.add_theme_constant_override("separation", 12)
 	_dialogue_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_dialogue_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -130,7 +145,8 @@ func _build_ui() -> void:
 	_dialogue_hint.add_theme_font_size_override("font_size", 18)
 	_dialogue_hint.add_theme_color_override("font_color", Color(0.96, 0.80, 0.40))
 	dv.add_child(_dialogue_hint)
-	_dialogue_panel.add_child(dv)
+	dh.add_child(dv)
+	_dialogue_panel.add_child(dh)
 	_dialogue_wrap.add_child(_dialogue_panel)
 
 	_speaker_panel = _make_gold_panel(0.96, 10)
@@ -219,7 +235,8 @@ func open_dialogue(
 	speaker_en: String,
 	lines_zh: Array,
 	lines_en: Array,
-	open_shop_after: bool = false
+	open_shop_after: bool = false,
+	speaker_id: String = ""
 ) -> void:
 	_shop_open = false
 	_shop_backdrop.visible = false
@@ -231,6 +248,13 @@ func open_dialogue(
 	_line_index = 0
 	_visible_chars_f = 0.0
 	_open_shop_after = open_shop_after
+	if speaker_id != "" and _portrait_frame != null:
+		var ppath := StoryDirector.get_portrait_path(speaker_id)
+		var ptex := ResourceLoader.load(ppath) as Texture2D if ppath != "" else null
+		_portrait_rect.texture = ptex
+		_portrait_frame.visible = ptex != null
+	elif _portrait_frame != null:
+		_portrait_frame.visible = false
 	_dialogue_wrap.visible = true
 	_refresh_dialogue_view()
 	AudioSynth.play_ui_tick()

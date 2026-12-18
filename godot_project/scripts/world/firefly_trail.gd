@@ -12,6 +12,7 @@ extends Node3D
 signal return_to_town
 signal enter_boss_sanctum
 signal encounter_triggered(enemy_id: String)
+signal campfire_banter_requested
 
 const _RPGData := preload("res://scripts/core/rpg_data.gd")
 const _DialogueShopUI := preload("res://scripts/ui/rpg_dialogue_shop_ui.gd")
@@ -42,6 +43,8 @@ var _south_portal_pos := Vector3(-0.6, 0.0, 10.6)
 var _north_portal_pos := Vector3(0.0, 0.0, -11.4)
 var _chest_pos := Vector3(5.6, 0.0, 4.1)
 var _stele_pos := Vector3(-5.2, 0.0, -0.5)
+var _campfire_pos := Vector3(-3.6, 0.0, 5.4)
+var _atmosphere := HD2DAtmosphereLayer.new()
 
 var _chest_opened: bool = false
 var _chest_lid: Node3D
@@ -58,10 +61,13 @@ var _local_inventory: Dictionary = {}
 func _ready() -> void:
 	_sync_from_game_state()
 	add_child(_build_twilight_environment())
+	add_child(_atmosphere)
+	_atmosphere.setup_biome("trail", Vector3(-9.5, 0.0, -13.0), Vector3(9.5, 5.5, 11.5))
 	_build_lighting()
 	_build_trail_diorama()
 	_build_fireflies()
 	_build_interactive_props()
+	_atmosphere.build_trail_campfire(_campfire_pos)
 	_build_roaming_enemies()
 	_build_party()
 	_build_camera()
@@ -75,6 +81,12 @@ func _sync_from_game_state() -> void:
 		_local_inventory = (GameState.get("inventory") as Dictionary).duplicate(true)
 	if "firefly_chest_opened" in GameState:
 		_chest_opened = bool(GameState.get("firefly_chest_opened"))
+
+
+func set_exploration_hud_visible(vis: bool) -> void:
+	_hud_layer.visible = vis
+	if dialogue_ui != null:
+		dialogue_ui.visible = vis
 
 
 func _build_twilight_environment() -> WorldEnvironment:
@@ -867,7 +879,9 @@ func _process(delta: float) -> void:
 		_step_accum += delta
 		if _step_accum >= 0.34:
 			_step_accum = 0.0
-			AudioSynth.play_footstep(_detect_surface(leader.position))
+			var surf := _detect_surface(leader.position)
+			AudioSynth.play_footstep(surf)
+			_atmosphere.spawn_step_dust(leader.position, surf)
 	else:
 		_walk_phase += delta * 2.4
 
@@ -957,8 +971,17 @@ func _update_interactions() -> void:
 	var near_north := leader.position.distance_to(_north_portal_pos) < 3.0
 	var near_chest := (not _chest_opened) and leader.position.distance_to(_chest_pos) < 2.4
 	var near_stele := leader.position.distance_to(_stele_pos) < 2.6
+	var near_camp := leader.position.distance_to(_campfire_pos) < 2.8
 
-	if near_chest:
+	if near_camp:
+		_prompt_label.text = GameState.t("[E] 营火夜话 · 休整回满 HP/SP", "[E] Campfire Banter & Rest (Full HP/SP)")
+		if Input.is_action_just_pressed("interact"):
+			AudioSynth.play_boost_chime(2)
+			for m in GameState.party:
+				m["hp"] = int(m["max_hp"])
+				m["sp"] = int(m["max_sp"])
+			campfire_banter_requested.emit()
+	elif near_chest:
 		_prompt_label.text = GameState.t("[E] 开启林间古箱（+80G · 余烬回春露）", "[E] Open Forest Chest (+80G · Ember Tonic)")
 		if Input.is_action_just_pressed("interact"):
 			_open_treasure_chest()

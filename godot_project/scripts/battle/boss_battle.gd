@@ -10,6 +10,7 @@ extends Node3D
 
 signal return_to_town
 signal battle_finished(victory: bool, enemy_id: String)
+signal phase2_bark_requested
 
 var enemy_id: String = "boss_bell_spirit"
 var enemy_data: Dictionary = {}
@@ -17,6 +18,7 @@ var is_boss_fight: bool = true
 
 var cam_rig: HD2DCameraRig
 var _vfx := BattleVFXLayer.new()
+var _atmosphere := HD2DAtmosphereLayer.new()
 var boss_node := Node3D.new()
 var boss_actor: HD2DAnimatedActor = null
 var boss_sprite: Sprite3D = null
@@ -70,6 +72,8 @@ func _ready() -> void:
 
 	add_child(HD2DSceneHelpers.build_hd2d_environment(true))
 	add_child(_vfx)
+	add_child(_atmosphere)
+	_atmosphere.setup_biome("sanctum", Vector3(-9.0, 0.0, -9.0), Vector3(9.0, 6.0, 9.0))
 	_build_sanctum_stage()
 	_build_combatants()
 	_build_camera()
@@ -516,6 +520,7 @@ func _execute_selected_command() -> void:
 			AdaptiveBGM.set_mood("boss_p2")
 			_banner_lbl.text = GameState.t("碎钟鸣响 · 二阶段极光觉醒！", "PHASE 2 · EMBERBELL AWAKENING!")
 			_banner_timer = 2.2
+			phase2_bark_requested.emit()
 
 		if boss_hp <= 0:
 			battle_over = true

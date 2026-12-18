@@ -53,3 +53,13 @@
   2. Fixed CJK tofu boxes in WebAssembly by bundling OFL `LXGWZhenKaiGB-Regular.ttf` (`assets/fonts/ui_cjk.ttf`) via `[gui] theme/custom_font` and replacing unsupported triangles with `◆` (`HD2D-WEB-FONT-01`).
   3. Replaced rubbery single-image pixel warp with crisp Pixel-Logic rigid-part integer animation (`<= 0.5px` foot drift, zero face/weapon distortion) + ingested Lin Jin's hand-drawn 4-frame pixel walk strip.
 - **Playwright Real Chromium WebGL Verification**: Confirmed `web_r6_title.png` & `web_r6_town.png` render full 3D matte `.glb` architecture, crisp Chinese calligraphy, and zero console errors.
+
+## 2026-12-18 — Milestone 4 (Round 7): Complete 6-Beat Chapter 1 Story Arc, 8 Cast Portraits, Unique Ferry Merchant & Living Atmosphere
+- **Complete Story Campaign (`StoryDirector` + `CinematicCutsceneUI`)**:
+  - 6 bilingual story beats (`opening_prologue`, `campfire_banter`, `sentinel_victory` + `jade_bell_shard`, `boss_confrontation`, `boss_phase2_bark`, `ending_epilogue` + scrollable Chapter 1 End Credits with Free Roam / Return to Title).
+  - Post-victory dynamic celebration dialogue for Innkeeper Mei, Elder Shen, and Old Lu.
+- **Fine Character Polish (`HD2D-CHAR-01`)**:
+  - Painted & sliced 8 cohesive JRPG dialogue bust portraits (`portrait_{lin_jin,su_li,xuan_tie,a_yin,innkeeper_mei,elder_shen,ferry_merchant,boss_bell_spirit}.png`) wired into BOTH 2.35:1 cinema cutscenes and town NPC dialogue boxes.
+  - Replaced duplicated NPC sprite with a 100% unique **Ferry Merchant Old Lu** (`ferry_merchant_frames.tres`, bamboo `斗笠` straw hat + reed cloak + lantern oar, `silhouette_ok: true`, `0.5px` foot drift).
+- **Living World Atmosphere (`HD2DAtmosphereLayer`)**:
+  - 26 drifting matte 3D autumn maple leaves + 14 dusk pollen specks per biome, 36-puff pooled 4-surface boot dust, cozy Teahouse Inn interior props (visible on `0.45s` roof dissolve), and interactive Firefly Trail Campfire sanctuary.

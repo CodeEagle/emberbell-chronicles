@@ -36,12 +36,16 @@ var _lantern_lights: Array[OmniLight3D] = []
 var _portal_pos := Vector3(0.0, 0.2, -7.2)
 var _npc_entries: Array[Dictionary] = []
 var _dialogue_ui: RPGDialogueShopUI
+var _atmosphere := HD2DAtmosphereLayer.new()
 
 
 func _ready() -> void:
 	add_child(HD2DSceneHelpers.build_hd2d_environment(false))
+	add_child(_atmosphere)
+	_atmosphere.setup_biome("town", Vector3(-13.5, 0.0, -9.5), Vector3(11.5, 5.5, 7.0))
 	_build_lighting()
 	_build_world_diorama()
+	_atmosphere.build_teahouse_interior(Vector3(5.6, 0.0, -3.2))
 	_build_npcs()
 	_build_party()
 	_build_camera()
@@ -153,7 +157,7 @@ func _build_npcs() -> void:
 	var npc_visuals := {
 		"innkeeper_mei": {"pos": Vector3(3.8, 0.0, 0.78), "frames": "res://assets/sprites/animated/innkeeper_mei_frames.tres", "tint": Color.WHITE, "flip": false},
 		"elder_shen": {"pos": Vector3(-1.8, 0.0, -3.5), "frames": "res://assets/sprites/animated/elder_shen_frames.tres", "tint": Color.WHITE, "flip": false},
-		"ferry_merchant": {"pos": Vector3(-5.8, 0.0, 0.4), "frames": "res://assets/sprites/animated/elder_shen_frames.tres", "tint": Color(0.92, 0.96, 0.86), "flip": true},
+		"ferry_merchant": {"pos": Vector3(-5.8, 0.0, 0.4), "frames": "res://assets/sprites/animated/ferry_merchant_frames.tres", "tint": Color.WHITE, "flip": false},
 	}
 	for npc_id in RPGData.NPCS.keys():
 		var data: Dictionary = RPGData.NPCS[npc_id]
@@ -297,6 +301,12 @@ func _build_hud() -> void:
 	add_child(_dialogue_ui)
 
 
+func set_exploration_hud_visible(vis: bool) -> void:
+	_hud_layer.visible = vis
+	if _dialogue_ui != null:
+		_dialogue_ui.visible = vis
+
+
 func _refresh_ui_texts() -> void:
 	_top_bar.text = GameState.t(
 		"雾钟镇 · 镇钟广场   |   WASD 移动 · E 对话/北行萤火林径 · F2 Boss 战 · ESC 菜单",
@@ -356,7 +366,8 @@ func _find_nearest_npc() -> Dictionary:
 
 
 func _process(delta: float) -> void:
-	var modal_open := _dialogue_ui != null and _dialogue_ui.is_modal_open()
+	var cutscene_active := get_parent() != null and get_parent().has_method("is_cutscene_playing") and bool(get_parent().call("is_cutscene_playing"))
+	var modal_open := cutscene_active or (_dialogue_ui != null and _dialogue_ui.is_modal_open())
 	var dir := Vector3.ZERO
 	if not modal_open:
 		dir = Vector3(
@@ -380,7 +391,9 @@ func _process(delta: float) -> void:
 		_step_accum += delta
 		if _step_accum >= 0.34:
 			_step_accum = 0.0
-			AudioSynth.play_footstep(_detect_surface(leader.position))
+			var surf := _detect_surface(leader.position)
+			AudioSynth.play_footstep(surf)
+			_atmosphere.spawn_step_dust(leader.position, surf)
 	else:
 		_walk_phase += delta * 2.4
 
@@ -420,16 +433,25 @@ func _process(delta: float) -> void:
 		var near_npc := _find_nearest_npc()
 		var near_portal := leader.position.distance_to(_portal_pos) < 3.6
 		if not near_npc.is_empty():
+			var npc_id := str(near_npc["id"])
 			var ndata: Dictionary = near_npc["data"]
 			_prompt_label.text = GameState.t("[E] 与 %s 交谈" % ndata["name_zh"], "[E] Talk to %s" % ndata["name_en"])
 			if Input.is_action_just_pressed("interact"):
 				AudioSynth.play_ui_tick()
 				if GameState.quest_step == "talk_innkeeper":
 					GameState.quest_step = "clear_firefly_trail"
+					GameState.add_key_item("tarnished_clapper")
 					_refresh_ui_texts()
 				var open_shop := bool(ndata.get("offers_shop", false))
+				var lines_zh: Array = ndata["lines_zh"]
+				var lines_en: Array = ndata["lines_en"]
+				if GameState.boss_defeated:
+					var post := StoryDirector.get_post_victory_npc_lines(npc_id)
+					if not post.is_empty():
+						lines_zh = post.get("lines_zh", lines_zh)
+						lines_en = post.get("lines_en", lines_en)
 				_dialogue_ui.sync_shop_state(GameState.gold, GameState.inventory)
-				_dialogue_ui.open_dialogue(ndata["name_zh"], ndata["name_en"], ndata["lines_zh"], ndata["lines_en"], open_shop)
+				_dialogue_ui.open_dialogue(ndata["name_zh"], ndata["name_en"], lines_zh, lines_en, open_shop, npc_id)
 		elif near_portal:
 			_prompt_label.text = GameState.t("[E] 向北进入《萤火林径》探索 · [F2] 直奔碎钟山神 Boss 战", "[E] Enter Firefly Trail · [F2] Direct Boss Battle")
 			if Input.is_action_just_pressed("interact"):

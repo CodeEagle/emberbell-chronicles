@@ -21,6 +21,8 @@ var party_exp: int = 0
 var quest_step: String = "talk_innkeeper"
 var firefly_chest_opened: bool = false
 var defeated_trail_enemies: Array[String] = []
+var story_flags: Dictionary = {}
+var key_items: Array[String] = []
 var inventory: Dictionary = {
 	"ember_tonic": 2,
 	"spirit_incense": 1,
@@ -145,6 +147,23 @@ func use_consumable(item_id: String, target_hero_idx: int) -> Dictionary:
 	return {"ok": true, "msg": t("已使用道具", "Item used")}
 
 
+func has_flag(flag_name: String) -> bool:
+	return bool(story_flags.get(flag_name, false))
+
+
+func set_flag(flag_name: String, val: bool = true) -> void:
+	story_flags[flag_name] = val
+
+
+func add_key_item(item_id: String) -> void:
+	if not key_items.has(item_id):
+		key_items.append(item_id)
+
+
+func has_key_item(item_id: String) -> bool:
+	return key_items.has(item_id)
+
+
 func get_party_level() -> int:
 	return 1 + int(party_exp / 120)
 
@@ -157,6 +176,8 @@ func reset_for_new_game() -> void:
 	quest_step = "talk_innkeeper"
 	firefly_chest_opened = false
 	defeated_trail_enemies.clear()
+	story_flags.clear()
+	key_items.clear()
 	inventory = {"ember_tonic": 2, "spirit_incense": 1}
 	owned_equipment.clear()
 	reset_party()
@@ -185,6 +206,8 @@ func award_battle_victory(enemy_id: String) -> Dictionary:
 	else:
 		if not defeated_trail_enemies.has(enemy_id):
 			defeated_trail_enemies.append(enemy_id)
+		if enemy_id == "stone_sentinel":
+			add_key_item(StoryDirector.KEY_ITEM_JADE_BELL_SHARD)
 		if quest_step == "talk_innkeeper" or quest_step == "clear_firefly_trail":
 			quest_step = "defeat_bell_spirit"
 	save_game()
@@ -203,6 +226,8 @@ func save_game() -> bool:
 		"quest_step": quest_step,
 		"firefly_chest_opened": firefly_chest_opened,
 		"defeated_trail_enemies": defeated_trail_enemies,
+		"story_flags": story_flags,
+		"key_items": key_items,
 		"inventory": inventory,
 		"owned_equipment": owned_equipment,
 		"player_pos": [player_town_pos.x, player_town_pos.y, player_town_pos.z],
@@ -240,6 +265,14 @@ func load_game() -> bool:
 	var inv = parsed.get("inventory", null)
 	if typeof(inv) == TYPE_DICTIONARY:
 		inventory = inv
+	var sf = parsed.get("story_flags", null)
+	if typeof(sf) == TYPE_DICTIONARY:
+		story_flags = sf
+	var ki = parsed.get("key_items", [])
+	if typeof(ki) == TYPE_ARRAY:
+		key_items.clear()
+		for k in ki:
+			key_items.append(str(k))
 	var eq = parsed.get("owned_equipment", [])
 	if typeof(eq) == TYPE_ARRAY:
 		owned_equipment.clear()
