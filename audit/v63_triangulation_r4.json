@@ -1,0 +1,129 @@
+{
+  "schema": "ludus.v6_triangulation_audit.v1",
+  "project": "emberbell-chronicles",
+  "genre": "jrpg_hd2d",
+  "round": 4,
+  "visual_medium_track": "hd2d_3d_pixel_diorama",
+  "screenshot": "/Users/lincoln/Develop/GitHub/emberbell-chronicles/audit/godot_r4_mistbell_town.png",
+  "north_star": "/Users/lincoln/Develop/GitHub/emberbell-chronicles/audit/north_star_style_frame.jpg",
+  "overall_ok": true,
+  "pillars_passed": 7,
+  "pillars_total": 7,
+  "total_issues": 0,
+  "total_warnings": 0,
+  "pillars": [
+    {
+      "pillar": "1. Art Direction, Color & Light",
+      "books": "Gurney / Bruce Block",
+      "status": "PASS",
+      "issues": [],
+      "warnings": [],
+      "metrics": {
+        "track": "hd2d_3d_pixel_diorama",
+        "gamut": {
+          "gamut_inlier_ratio": null,
+          "mean_oob_distance": null,
+          "active_hue_sectors_30deg": 4,
+          "chroma_hull_coverage": 0.0723,
+          "median_chroma": 0.0515,
+          "subjective_neutral_ab": [
+            0.016,
+            0.0099
+          ],
+          "rainbow_soup_detected": false,
+          "raw_green_monotony_detected": false,
+          "gamut_cohesion_ok": true
+        },
+        "lighting": {
+          "lighting_mode": "direct",
+          "clipped_black_shadow_ratio": 0.0,
+          "shadow_mean_chroma": 0.0384,
+          "lit_temp": 0.0604,
+          "shadow_temp": -0.0282,
+          "key_shadow_temp_delta": 0.0887,
+          "temp_polarity": "warm_key_cool_shadow",
+          "lighting_ratio_okL": 0.3085,
+          "has_chromatic_shadows": true,
+          "lighting_physics_ok": true
+        },
+        "fidelity_ok": true
+      }
+    },
+    {
+      "pillar": "2. Composition, Silhouettes & Living Motion",
+      "books": "Framed Ink / Illusion of Life / Force / Pixel Logic",
+      "status": "PASS",
+      "issues": [],
+      "warnings": [],
+      "metrics": {
+        "fccr": 2.108,
+        "notan_trans": 0.0355,
+        "sprites_audited": 0,
+        "rigs_audited": 0,
+        "uses_living_or_skeletal": true
+      }
+    },
+    {
+      "pillar": "3. Game Feel, 9-Layer VFX & Audio",
+      "books": "Swink / Cooper / Williams / Gilland / Stevens / Marks",
+      "status": "PASS",
+      "issues": [],
+      "warnings": [],
+      "metrics": {
+        "feel_layers": null,
+        "dual_clock": null,
+        "audio_pitch_var": false
+      }
+    },
+    {
+      "pillar": "4. UX, Onboarding, Adaptive BGM & A11y",
+      "books": "Hodent / Lemarchand / Anthropy & Clark",
+      "status": "PASS",
+      "issues": [],
+      "warnings": [],
+      "metrics": {
+        "has_adaptive_bgm": false,
+        "has_contextual_onboarding": false
+      }
+    },
+    {
+      "pillar": "5. Engine Architecture & Fair AI",
+      "books": "Nystrom / Millington",
+      "status": "PASS",
+      "issues": [],
+      "warnings": [],
+      "metrics": {
+        "fixed_step": null,
+        "dt_clamp": null,
+        "telegraph": null,
+        "explicit_fsm": null
+      }
+    },
+    {
+      "pillar": "6. Balance Math & Level Architecture",
+      "books": "Schreiber & Romero / Adams & Dormans / Totten",
+      "status": "PASS",
+      "issues": [],
+      "warnings": [],
+      "metrics": {
+        "has_cost_curve": true,
+        "has_payoff_matrix": true,
+        "has_level_topology": true
+      }
+    },
+    {
+      "pillar": "7. HD-2D 3D-Pixel Diorama & Steam Readiness",
+      "books": "Octopath HD-2D / Blender / Godot 4 / Steam Checklist",
+      "status": "PASS",
+      "issues": [],
+      "warnings": [],
+      "metrics": {
+        "glb_assets_count": 6,
+        "has_matte_roughness": true,
+        "has_tilt_shift_dof": true,
+        "has_break_and_boost": true,
+        "has_save_load": true
+      }
+    }
+  ]
+}
