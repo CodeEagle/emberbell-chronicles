@@ -1,0 +1,26 @@
+{
+  "schema": "ludus.art_bible.v6",
+  "project_name": "Emberbell Chronicles (烬钟旅人)",
+  "archetype_id": "hd2d_octopath_diorama",
+  "visual_medium_track": "hd2d_3d_pixel_diorama",
+  "benchmarks": ["Octopath Traveler II", "Triangle Strategy", "Live A Live"],
+  "camera_pitch_deg": 29,
+  "sun_shadow_angle_deg": 135,
+  "palette_60_30_10": {
+    "dominant_60_ground": ["#25303A", "#3B4A48", "#6B5B4A"],
+    "secondary_30_structure": ["#D6C7AE", "#8C735B", "#4B3F36"],
+    "accent_10_focal": ["#F5B841", "#4AE0C8"]
+  },
+  "gamut_and_lighting_rig": {
+    "mask_type": "complementary_split",
+    "mood_primaries_hex": ["#25303A", "#3B4A48", "#8C735B"],
+    "accent_hex": ["#F5B841", "#4AE0C8"],
+    "key_light_hex": "#FFE4B0",
+    "sky_fill_hex": "#4A6482",
+    "ground_bounce_hex": "#8C735B",
+    "shadow_polarity": "warm_key_cool_shadow",
+    "core_shadow_strength": 0.25,
+    "aerial_perspective_mode": "aerial",
+    "edge_hierarchy": "tilt_shift_bokeh_crisp_focal_plane_soft_fg_bg"
+  }
+}

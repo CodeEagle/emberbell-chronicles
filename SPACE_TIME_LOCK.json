@@ -1,0 +1,51 @@
+{
+  "schema": "ludus.space_time_lock.v6",
+  "genre": "jrpg_hd2d",
+  "engine": "godot_4.8",
+  "party_roster": [
+    { "id": "lin_jin", "name": "林烬", "role": "剑士", "weapon": "sword", "element": "fire", "hp": 760, "sp": 68, "atk": 62, "spd": 54 },
+    { "id": "su_li", "name": "苏璃", "role": "提灯术师", "weapon": "staff", "element": "frost", "hp": 620, "sp": 108, "atk": 74, "spd": 48 },
+    { "id": "xuan_tie", "name": "玄铁", "role": "断桥枪卫", "weapon": "spear", "element": "wind", "hp": 860, "sp": 56, "atk": 58, "spd": 42 },
+    { "id": "a_yin", "name": "阿音", "role": "聆钟巫女", "weapon": "bell", "element": "light", "hp": 660, "sp": 96, "atk": 52, "spd": 51 }
+  ],
+  "weakness_taxonomy": ["sword", "spear", "staff", "fire", "frost", "light"],
+  "bp_boost_multipliers": [1.0, 1.85, 2.75, 3.8],
+  "cost_curve": {
+    "mode": "pvp_identity",
+    "anchor_weights": { "power": 1.0, "hits": 28.0, "utility": 18.0 },
+    "items": [
+      { "id": "ember_slash", "cost": 10, "benefits": { "power": 52, "hits": 1, "utility": 0.5 } },
+      { "id": "twin_lance", "cost": 16, "benefits": { "power": 72, "hits": 2, "utility": 0.5 } },
+      { "id": "frost_lantern", "cost": 18, "benefits": { "power": 98, "hits": 1, "utility": 1.5 } },
+      { "id": "bell_sanctuary", "cost": 14, "benefits": { "power": 64, "hits": 1, "utility": 2.0 } }
+    ]
+  },
+  "payoff_matrix": {
+    "labels": ["BreakPressure", "BoostBurst", "GuardRecover"],
+    "matrix": [
+      [0.0, 1.0, -1.0],
+      [-1.0, 0.0, 1.0],
+      [1.0, -1.0, 0.0]
+    ]
+  },
+  "level_topology": {
+    "avatar_unit": 1.2,
+    "viewport_w": 28.0,
+    "max_jump_dist": 0.0,
+    "rooms": [
+      { "id": "mistbell_plaza", "width": 16.0, "kind": "start", "hazard_density": 0.0, "checkpoint": true },
+      { "id": "teahouse_inn", "width": 6.4, "kind": "threshold", "hazard_density": 0.0, "reward_tag": "rest_and_lore" },
+      { "id": "firefly_bridge_trail", "width": 14.0, "kind": "combat", "hazard_density": 0.55, "refuge_ratio": 0.30, "checkpoint": true },
+      { "id": "shattered_bell_sanctum", "width": 18.8, "kind": "boss", "hazard_density": 1.0, "refuge_ratio": 0.25, "reward_tag": "emberbell_core" }
+    ],
+    "edges": [
+      ["mistbell_plaza", "teahouse_inn"],
+      ["mistbell_plaza", "firefly_bridge_trail"],
+      ["firefly_bridge_trail", "shattered_bell_sanctum"],
+      ["mistbell_plaza", "shattered_bell_sanctum"]
+    ],
+    "visual_sightlines": [["mistbell_plaza", "shattered_bell_sanctum"]],
+    "gaps": []
+  },
+  "scene_manifest": ["MistbellTown", "BossSanctumBattle"]
+}
