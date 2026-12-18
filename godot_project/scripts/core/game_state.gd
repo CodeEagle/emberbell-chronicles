@@ -145,12 +145,40 @@ func use_consumable(item_id: String, target_hero_idx: int) -> Dictionary:
 	return {"ok": true, "msg": t("已使用道具", "Item used")}
 
 
+func get_party_level() -> int:
+	return 1 + int(party_exp / 120)
+
+
+func reset_for_new_game() -> void:
+	boss_defeated = false
+	player_town_pos = Vector3(0.8, 0.2, 2.3)
+	gold = 160
+	party_exp = 0
+	quest_step = "talk_innkeeper"
+	firefly_chest_opened = false
+	defeated_trail_enemies.clear()
+	inventory = {"ember_tonic": 2, "spirit_incense": 1}
+	owned_equipment.clear()
+	reset_party()
+
+
 func award_battle_victory(enemy_id: String) -> Dictionary:
+	var old_lv := get_party_level()
 	var enemy := RPGData.get_enemy(enemy_id)
 	var g_gain := int(enemy.get("gold_reward", 50))
 	var e_gain := int(enemy.get("exp_reward", 35))
 	gold += g_gain
 	party_exp += e_gain
+	var new_lv := get_party_level()
+	var leveled_up := new_lv > old_lv
+	if leveled_up:
+		var delta_lv := new_lv - old_lv
+		for m in party:
+			m["max_hp"] = int(m["max_hp"]) + 40 * delta_lv
+			m["hp"] = mini(int(m["max_hp"]), int(m["hp"]) + 60 * delta_lv)
+			m["max_sp"] = int(m["max_sp"]) + 8 * delta_lv
+			m["sp"] = mini(int(m["max_sp"]), int(m["sp"]) + 15 * delta_lv)
+			m["atk"] = int(m["atk"]) + 5 * delta_lv
 	if enemy_id == "boss_bell_spirit":
 		boss_defeated = true
 		quest_step = "defeat_bell_spirit"
@@ -160,7 +188,7 @@ func award_battle_victory(enemy_id: String) -> Dictionary:
 		if quest_step == "talk_innkeeper" or quest_step == "clear_firefly_trail":
 			quest_step = "defeat_bell_spirit"
 	save_game()
-	return {"gold": g_gain, "exp": e_gain}
+	return {"gold": g_gain, "exp": e_gain, "leveled_up": leveled_up, "new_level": new_lv}
 
 
 func save_game() -> bool:

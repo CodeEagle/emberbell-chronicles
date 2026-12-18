@@ -41,3 +41,15 @@
   - Live captures: `audit/godot_r4_mistbell_town.png`, `audit/godot_r4_firefly_trail.png`, `audit/godot_r4_boss_break.png`.
   - Strict 7-pillar audit (`audit/V63_TRIANGULATION_REPORT_R4.md`): **`7/7` PASS · `0` issues · `0` warnings**.
   - Steam readiness audit (`scripts/verify_steam_readiness.py --strict`): **`steam_ready: true` · `0` issues · `0` warnings**.
+
+## 2026-12-18 — Milestone 3 + Round 5/6 Real-Browser WebAssembly Fixes (`7/7` + `--commercial` PASS)
+- **Milestone 3 Commercial Features**:
+  - `AdaptiveBGM` (12-voice procedural D-minor pentatonic Eastern JRPG synth, 5 moods + impact ducking + `PLAYBACK_TYPE_STREAM` WebAudio compatibility).
+  - `TitleScreenScene` (live 3D Mistbell Clocktower diorama + bokeh DoF + clickable/keyboard/gamepad New/Continue/Language/Quit menu).
+  - `BattleVFXLayer` (world-space `Label3D` floating damage/heal pops + 5-element 3D VFX) + clickable Web/Desktop Boss command buttons + EXP Level-Up growth.
+  - `PartyStatusDrawer` (`[Tab]` / clickable HUD button showing levels, EXP, ATK, equipment badges, and field consumables).
+- **Real-Browser WebAssembly Root Fixes (Codified into `LUDUS-HARNESS v6.5`)**:
+  1. Fixed white floor & missing `.glb` buildings in WebAssembly by replacing `globalize_path` disk loads with native `ResourceLoader.load(res://...)` (`HD2D-EXPORT-IO-01`).
+  2. Fixed CJK tofu boxes in WebAssembly by bundling OFL `LXGWZhenKaiGB-Regular.ttf` (`assets/fonts/ui_cjk.ttf`) via `[gui] theme/custom_font` and replacing unsupported triangles with `◆` (`HD2D-WEB-FONT-01`).
+  3. Replaced rubbery single-image pixel warp with crisp Pixel-Logic rigid-part integer animation (`<= 0.5px` foot drift, zero face/weapon distortion) + ingested Lin Jin's hand-drawn 4-frame pixel walk strip.
+- **Playwright Real Chromium WebGL Verification**: Confirmed `web_r6_title.png` & `web_r6_town.png` render full 3D matte `.glb` architecture, crisp Chinese calligraphy, and zero console errors.

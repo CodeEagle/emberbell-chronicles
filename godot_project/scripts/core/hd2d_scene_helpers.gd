@@ -3,14 +3,12 @@ extends RefCounted
 ## Shared Blender GLB Loader + HD2D-MAT-01 Matte Pixel Enforcer + Pixel Sprite3D Builder
 
 static func load_glb_matte(res_path: String, scale_vec: Vector3 = Vector3.ONE) -> Node3D:
-	var doc := GLTFDocument.new()
-	var state := GLTFState.new()
-	var abs_path := ProjectSettings.globalize_path(res_path)
-	var err := doc.append_from_file(abs_path, state)
-	if err != OK:
-		push_warning("HD2DSceneHelpers: failed to load GLB %s (err=%d)" % [abs_path, err])
+	# HD2D-EXPORT-IO-01: Always load via ResourceLoader so exported .pck / WebAssembly / Steam builds work 100%!
+	var packed := ResourceLoader.load(res_path) as PackedScene
+	if packed == null:
+		push_warning("HD2DSceneHelpers: failed to ResourceLoader.load GLB %s" % res_path)
 		return Node3D.new()
-	var root := doc.generate_scene(state) as Node3D
+	var root := packed.instantiate() as Node3D
 	if root == null:
 		return Node3D.new()
 	root.scale = scale_vec
@@ -41,11 +39,11 @@ static func enforce_matte_nearest_recursive(node: Node) -> void:
 
 
 static func load_pixel_texture(res_path: String) -> Texture2D:
-	var abs_path := ProjectSettings.globalize_path(res_path)
-	var img := Image.load_from_file(abs_path)
-	if img == null:
-		return null
-	return ImageTexture.create_from_image(img)
+	# HD2D-EXPORT-IO-01: Load imported Texture2D from res:// .pck (never Image.load_from_file on globalize_path!)
+	var tex := ResourceLoader.load(res_path) as Texture2D
+	if tex == null:
+		push_warning("HD2DSceneHelpers: failed to ResourceLoader.load texture %s" % res_path)
+	return tex
 
 
 static func make_matte_ground_material(tex_res_path: String, uv_repeat: Vector3 = Vector3(12, 12, 1)) -> StandardMaterial3D:

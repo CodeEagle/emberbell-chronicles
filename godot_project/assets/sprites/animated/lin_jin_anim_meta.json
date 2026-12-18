@@ -255,7 +255,7 @@
         "grounded": true,
         "foot_x_per_frame": [
           189.5,
-          190.0,
+          189.5,
           189.5,
           189.5
         ],
@@ -265,8 +265,8 @@
           306,
           306
         ],
-        "max_foot_drift_px": 0.5,
-        "mean_frame_delta_pct": 97.71
+        "max_foot_drift_px": 0.0,
+        "mean_frame_delta_pct": 52.43
       },
       "walk": {
         "frames": 6,
@@ -275,11 +275,11 @@
         "grounded": true,
         "foot_x_per_frame": [
           189.5,
-          190.0,
-          189.5,
+          189.0,
           189.0,
           189.5,
-          189.5
+          189.0,
+          189.0
         ],
         "foot_y1_per_frame": [
           306,
@@ -290,7 +290,7 @@
           306
         ],
         "max_foot_drift_px": 0.5,
-        "mean_frame_delta_pct": 99.8
+        "mean_frame_delta_pct": 89.81
       },
       "attack": {
         "frames": 5,
@@ -298,11 +298,11 @@
         "loop": false,
         "grounded": false,
         "foot_x_per_frame": [
-          202.5,
-          163.0,
-          157.5,
-          178.0,
-          190.0
+          198.5,
+          176.0,
+          170.0,
+          180.5,
+          189.5
         ],
         "foot_y1_per_frame": [
           306,
@@ -311,7 +311,7 @@
           306,
           306
         ],
-        "max_foot_drift_px": 32.0,
+        "max_foot_drift_px": 19.5,
         "mean_frame_delta_pct": 99.97
       },
       "cast": {
@@ -320,19 +320,19 @@
         "loop": false,
         "grounded": false,
         "foot_x_per_frame": [
-          190.5,
-          190.0,
           189.5,
-          190.0
+          189.5,
+          189.5,
+          189.5
         ],
         "foot_y1_per_frame": [
           306,
-          301,
-          297,
-          305
+          303,
+          299,
+          306
         ],
-        "max_foot_drift_px": 9.0,
-        "mean_frame_delta_pct": 99.99
+        "max_foot_drift_px": 7.0,
+        "mean_frame_delta_pct": 99.98
       },
       "hurt": {
         "frames": 3,
@@ -340,16 +340,16 @@
         "loop": false,
         "grounded": false,
         "foot_x_per_frame": [
-          209.0,
-          214.5,
-          197.0
+          201.5,
+          207.5,
+          195.5
         ],
         "foot_y1_per_frame": [
           306,
           306,
           306
         ],
-        "max_foot_drift_px": 25.0,
+        "max_foot_drift_px": 18.0,
         "mean_frame_delta_pct": 100.0
       },
       "victory": {
@@ -361,16 +361,16 @@
           189.5,
           189.5,
           189.5,
-          190.0
+          189.5
         ],
         "foot_y1_per_frame": [
           306,
-          285,
+          291,
           306,
           306
         ],
-        "max_foot_drift_px": 21.0,
-        "mean_frame_delta_pct": 99.97
+        "max_foot_drift_px": 15.0,
+        "mean_frame_delta_pct": 91.25
       }
     }
   }
